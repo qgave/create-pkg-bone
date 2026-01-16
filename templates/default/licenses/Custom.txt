@@ -1,0 +1,5 @@
+License: Custom
+
+Copyright (c) {{year}} {{author}}
+
+TODO: Please replace this file with the full text of your custom license.

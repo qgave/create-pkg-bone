@@ -1,0 +1,9 @@
+Copyright (c) {{year}} {{author}}
+
+All Rights Reserved.
+
+This software and associated documentation files (the "Software") may not be
+copied, modified, merged, published, distributed, sublicensed, or sold without
+the express written permission of the copyright holder.
+
+The Software is provided "as is", without warranty of any kind.
