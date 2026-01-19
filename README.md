@@ -47,15 +47,6 @@ npm create pkg-bone@latest my-lib --public
 npm create pkg-bone@latest my-lib -f
 ```
 
-## Local Development
-
-If you want to poke around or contribute:
-
-1. Clone it.
-2. `npm install`
-3. `npm run build`
-4. `npm link` (then you can run `create-pkg-bone` anywhere locally)
-
 ## License
 
 MIT
