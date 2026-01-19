@@ -24,7 +24,7 @@
     "lint": "tsc --noEmit"
   },
   "keywords": [],
-  "author": "username",
+  "author": {},
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -105,10 +105,19 @@ async function updatePackageJson(config: ProjectConfig, versions: { typescript: 
     const pkgPath = path.join(config.dir, 'package.json')
     const pkg = await fs.readJson(pkgPath)
 
+    const username = config.author || 'username'
+
     pkg.name = config.name
     pkg.description = config.description
-    pkg.author = config.author
+    pkg.author = {
+        name: username,
+        url: `https://github.com/${username}`
+    }
     pkg.license = config.license
+
+    if (pkg.repository?.url) {
+        pkg.repository.url = `git+https://github.com/${username}/${config.name}.git`
+    }
 
     pkg.devDependencies.typescript = versions.typescript
     pkg.devDependencies.tsup = versions.tsup
@@ -119,8 +128,13 @@ async function updatePackageJson(config: ProjectConfig, versions: { typescript: 
         if (config.testEnv !== 'node') pkg.devDependencies[config.testEnv] = versions.env
     }
 
+    const devDeps = pkg.devDependencies
+    delete pkg.devDependencies
+
     if (config.access === 'public') pkg.publishConfig = { access: 'public' }
     if (config.access === 'private') pkg.private = true
+
+    pkg.devDependencies = devDeps
 
     await fs.writeJson(pkgPath, pkg, { spaces: 2 })
 

@@ -11,4 +11,4 @@ export default defineConfig({
     treeshake: true,
     platform: '{{platform}}',
     outDir: 'dist',
-});
+})
