@@ -1,6 +1,6 @@
 {
     "name": "create-pkg-bone",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Opinionated CLI to scaffold modern TypeScript libraries with tsup and vitest",
     "type": "module",
     "bin": {
@@ -22,7 +22,10 @@
         "tsup",
         "vitest"
     ],
-    "author": "qgave",
+    "author": {
+        "name": "qgave",
+        "url": "https://github.com/qgave"
+    },
     "license": "MIT",
     "repository": {
         "type": "git",
