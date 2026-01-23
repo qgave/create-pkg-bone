@@ -1,7 +1,7 @@
-import { defineConfig } from 'tsup';
-import { readFileSync } from 'node:fs';
+import { defineConfig } from 'tsup'
+import { readFileSync } from 'node:fs'
 
-const packageJson = JSON.parse(readFileSync('package.json', 'utf-8'));
+const packageJson = JSON.parse(readFileSync('package.json', 'utf-8'))
 
 export default defineConfig({
     entry: ['src/index.ts'],
@@ -14,4 +14,4 @@ export default defineConfig({
     env: {
         CLI_VERSION: packageJson.version,
     },
-});
+})

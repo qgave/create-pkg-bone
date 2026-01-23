@@ -1,3 +1,3 @@
 export const fn: () => number = () => {
-    return Math.random();
+    return Math.random()
 }

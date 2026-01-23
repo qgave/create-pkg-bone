@@ -1,4 +1,5 @@
 import path from 'node:path'
+import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
 import fs from 'fs-extra'
@@ -40,6 +41,7 @@ export async function createProject(name: string | undefined, opts: ScaffoldOpti
     await copyTemplate(templates, config.dir)
     await updatePackageJson(config, versions)
     await writeConfigs(config, templates)
+    await normalizeEOL(config.dir)
 
     if (config.initGit) initGit(config.dir)
     await installDependencies(config.dir)
@@ -293,5 +295,38 @@ async function collectConfig(name: string | undefined, opts: ScaffoldOptions): P
         license: meta.license,
         initGit,
         access
+    }
+}
+
+
+
+async function normalizeFile(filePath: string) {
+    try {
+        const content = await fs.readFile(filePath, 'utf-8')
+        const normalized = content.replace(/\r\n|\r|\n/g, os.EOL)
+        if (content !== normalized) {
+            await fs.writeFile(filePath, normalized, 'utf-8')
+        }
+    } catch {
+        // Ignore read errors (e.g. binary files failing utf-8 decode or locks)
+    }
+}
+
+
+async function normalizeEOL(root: string) {
+    const files = await fs.readdir(root, { withFileTypes: true })
+    
+    for (const file of files) {
+        if (file.name === '.git') continue
+        
+        const fullPath = path.join(root, file.name)
+        
+        if (file.isDirectory()) {
+            await normalizeEOL(fullPath)
+        } else if (file.isFile()) {
+            // Binary guard
+            if (/\.(png|jpg|jpeg|gif|ico|woff|woff2|node)$/i.test(file.name)) continue
+            await normalizeFile(fullPath)
+        }
     }
 }
